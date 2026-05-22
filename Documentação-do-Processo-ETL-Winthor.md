@@ -115,25 +115,25 @@ Cobre todo o processo ETL, destacando as três peças e a ligação entre elas.
 
 ```mermaid
 flowchart TD
-    Start((Início)) --> POST[POST api/extractor/ExtractorController/extract\n(ExtractorMonolito)]
+    Start(("Início")) --> POST["POST api/extractor/ExtractorController/extract<br>(ExtractorMonolito)"]
     
-    POST -->|Disparo RabbitMQ| ExtMonProc[IExtractorProcessadorService.Processar\n(ExtractorMonolito)]
+    POST -->|Disparo RabbitMQ| ExtMonProc["IExtractorProcessadorService.Processar<br>(ExtractorMonolito)"]
     
-    ExtMonProc -->|Trigger de Extração| ExtWinAPI[API / RabbitMQ\n(ExtractorWinthor)]
+    ExtMonProc -->|Trigger de Extração| ExtWinAPI["API / RabbitMQ<br>(ExtractorWinthor)"]
     
     subgraph Extract & Transform
-        ExtWinAPI -->|Conexão Direta| DB_ERP[(Winthor ERP Database)]
+        ExtWinAPI -->|Conexão Direta| DB_ERP[("Winthor ERP Database")]
         DB_ERP -->|Retorno de Dados| ExtWinAPI
-        ExtWinAPI -->|Mapeamento ERP -> B2B| Mappers[Classes Mappers\n(ExtractorWinthor)]
+        ExtWinAPI -->|Mapeamento ERP -> B2B| Mappers["Classes Mappers<br>(ExtractorWinthor)"]
     end
     
-    Mappers -->|Publicação de Dados Transf.| Rabbit[Fila RabbitMQ\n(Broker de Mensageria)]
+    Mappers -->|Publicação de Dados Transf.| Rabbit["Fila RabbitMQ<br>(Broker de Mensageria)"]
     
-    Rabbit -->|Consumo de Mensagens| Loader[ILoaderProcessadorService.Processar\n(LoaderMonolito)]
+    Rabbit -->|Consumo de Mensagens| Loader["ILoaderProcessadorService.Processar<br>(LoaderMonolito)"]
     
     subgraph Load
-        Loader --> LoadersServices[Serviços de Loader\n(LoaderMonolito)]
-        LoadersServices --> DB_B2B[(B2B Database)]
+        Loader --> LoadersServices["Serviços de Loader<br>(LoaderMonolito)"]
+        LoadersServices --> DB_B2B[("B2B Database")]
     end
 ```
 
@@ -142,16 +142,16 @@ Focado unicamente nas operações de extração e mapeamento que acontecem dentr
 
 ```mermaid
 flowchart TD
-    Trigger((Requisição HTTP\nou\nMensagem RabbitMQ)) --> ExtCtrl[ExtractorWinthorController.Extract\nou\nIExtractProcessadorService.Processar]
+    Trigger(("Requisição HTTP<br>ou<br>Mensagem RabbitMQ")) --> ExtCtrl["ExtractorWinthorController.Extract<br>ou<br>IExtractProcessadorService.Processar"]
     
-    ExtCtrl --> Consultas[Classes de Consulta ERP\n(Ex: ConsultaClienteErp.cs)]
-    Consultas --> DB[(Banco de Dados\nERP Winthor)]
-    DB -->|Leitura de Tabelas| ModelsErp[Modelos Brutos\nFormato Winthor]
+    ExtCtrl --> Consultas["Classes de Consulta ERP<br>(Ex: ConsultaClienteErp.cs)"]
+    Consultas --> DB[("Banco de Dados<br>ERP Winthor")]
+    DB -->|Leitura de Tabelas| ModelsErp["Modelos Brutos<br>Formato Winthor"]
     
-    ModelsErp --> Mappers[Classes de Transformação\n(Ex: ClienteErpMapper.cs)]
-    Mappers --> ModelsB2B[Modelos Transformados\nFormato Padrão B2B]
+    ModelsErp --> Mappers["Classes de Transformação<br>(Ex: ClienteErpMapper.cs)"]
+    Mappers --> ModelsB2B["Modelos Transformados<br>Formato Padrão B2B"]
     
-    ModelsB2B --> Fila((Fila RabbitMQ\nEnvio ao Loader))
+    ModelsB2B --> Fila(("Fila RabbitMQ<br>Envio ao Loader"))
 ```
 
 ### 3.3 Fluxo de Load
@@ -159,15 +159,15 @@ Focado unicamente nas operações de persistência e persistência que acontecem
 
 ```mermaid
 flowchart TD
-    Fila((Fila RabbitMQ\nDados Transformados)) --> Processador[ILoaderProcessadorService.Processar\n(Background Service)]
+    Fila(("Fila RabbitMQ<br>Dados Transformados")) --> Processador["ILoaderProcessadorService.Processar<br>(Background Service)"]
     
-    Processador --> Router{Roteamento\npor Entidade}
+    Processador --> Router{"Roteamento<br>por Entidade"}
     
-    Router -->|Cliente| LoaderA[ClienteLoaderService]
-    Router -->|Produto| LoaderB[ProdutoLoaderService]
-    Router -->|Outros| LoaderN[...LoaderService]
+    Router -->|Cliente| LoaderA["ClienteLoaderService"]
+    Router -->|Produto| LoaderB["ProdutoLoaderService"]
+    Router -->|Outros| LoaderN["...LoaderService"]
     
-    LoaderA --> DB[(Banco de Dados\nPlataforma B2B)]
+    LoaderA --> DB[("Banco de Dados<br>Plataforma B2B")]
     LoaderB --> DB
     LoaderN --> DB
 ```
