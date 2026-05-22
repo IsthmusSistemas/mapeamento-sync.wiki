@@ -114,7 +114,7 @@ O `LoaderMonolito` intercepta as mensagens do RabbitMQ e persiste no B2B as segu
 Cobre todo o processo ETL, destacando as três peças e a ligação entre elas.
 
 ```mermaid
-flowchart TD
+graph TD
     Start((Início)) --> POST[POST api/extractor/ExtractorController/extract\n(ExtractorMonolito)]
     
     POST -->|Disparo RabbitMQ| ExtMonProc[IExtractorProcessadorService.Processar\n(ExtractorMonolito)]
