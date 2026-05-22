@@ -1,4 +1,4 @@
-# Documentação do Processo ETL Winthor
+# Processo ETL entre ERP Winthor & plataforma Isthmus Omni
 
 Esta documentação descreve de forma detalhada o processo ETL (Extract, Transform, Load) entre o ERP Winthor e a plataforma B2B, com base no código-fonte e serviços identificados.
 
