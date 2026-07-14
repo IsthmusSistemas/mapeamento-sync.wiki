@@ -6,4 +6,4 @@ Veja sobre processo de [ETL](https://github.com/IsthmusSistemas/mapeamento-sync/
 
 ## Entidades e campos sincronizados
 
-Lista das entidades e campos sincronizados a partir do Winthor: [lista completa da sincronização](https://github.com/IsthmusSistemas/mapeamento-sync/wiki/Entidades-Sincronizadas)
+Lista das entidades e campos sincronizados a partir do Winthor: [lista completa da sincronização](https://github.com/IsthmusSistemas/mapeamento-sync/wiki/3.-Entidades-Sincronizadas)
